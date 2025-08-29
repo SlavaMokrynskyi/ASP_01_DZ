@@ -1,0 +1,25 @@
+﻿@model Product
+
+<h1 class="text-center mb-3">Видалення продукту</h1>
+
+<div class="w-50 m-auto p-3 border rounded">
+    <h4>Ви дійсно хочете видалити цей продукт?</h4>
+    <dl class="row mt-3">
+        <dt class="col-sm-4">Назва</dt>
+        <dd class="col-sm-8">@Model.Name</dd>
+        <dt class="col-sm-4">Категорія</dt>
+        <dd class="col-sm-8">@Model.Category?.Name</dd>
+        <dt class="col-sm-4">Ціна</dt>
+        <dd class="col-sm-8">@Model.Price</dd>
+        <dt class="col-sm-4">Кількість</dt>
+        <dd class="col-sm-8">@Model.Amount</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex mt-3">
+            <button type="submit" class="btn btn-danger flex-grow-1 mx-1">Видалити</button>
+            <a asp-action="Index" class="btn btn-secondary flex-grow-1 mx-1">Скасувати</a>
+        </div>
+    </form>
+</div>
